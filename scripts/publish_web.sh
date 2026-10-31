@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rebuilds the course and publishes web/ to the gh-pages branch, which GitHub Pages serves at
-# https://venkatacrc.github.io/vllm_labs/. Commits always use the identity below, never the
-# global git identity.
+# Rebuilds the course and publishes web/ to the gh-pages branch, for GitHub Pages to serve at
+# https://venkatacrc.github.io/vllm_labs/ when Pages is set to that branch. Commits always use
+# the identity below, never the global git identity.
 # Usage: scripts/publish_web.sh [--no-push]
 set -euo pipefail
 
@@ -35,6 +35,12 @@ mkdir -p "$WT/icons"
 cp web/{index.html,app.css,app.js,course.json,manifest.webmanifest} "$WT/"
 cp web/icons/*.png "$WT/icons/"
 touch "$WT/.nojekyll"
+# Pages may serve main (app under /web/) or this branch (app at the root); keep /web/ valid for both.
+mkdir -p "$WT/web"
+cat > "$WT/web/index.html" <<'HTML'
+<!DOCTYPE html><meta charset="utf-8"><title>LLM Serving Labs</title>
+<meta http-equiv="refresh" content="0; url=../"><a href="../">LLM Serving Labs</a>
+HTML
 
 # A new cache name makes installed copies drop the old files.
 VERSION="$(cat "$WT"/*.* web/sw.js | shasum | cut -c1-10)"

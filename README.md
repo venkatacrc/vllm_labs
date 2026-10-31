@@ -4,7 +4,7 @@ A hands-on course that takes you from a naive FP32 model in a Python loop to
 a globally deployed, autoscaled, multi-tenant LLM service, built for a single
 8x NVIDIA B200 node.
 
-**Read it as an app:** [venkatacrc.github.io/vllm_labs](https://venkatacrc.github.io/vllm_labs/)
+**Read it as an app:** [venkatacrc.github.io/vllm_labs/web](https://venkatacrc.github.io/vllm_labs/web/)
 (installable on Android/Pixel, works offline) or build the Mac app below.
 Every concept module and lab README is a lesson, with flash cards to learn
 and test yourself.
@@ -51,8 +51,11 @@ lab gets cards from its concept and "what to look for" sections).
   Try it locally with `python3 tools/build_course.py && python3 -m http.server -d web`.
 - **Mac app** (`app/`, SwiftUI, macOS 14+): `scripts/build_app.sh` builds
   `build/LLMServingLabs.app` with the course bundled.
-- **Publishing**: `scripts/publish_web.sh` rebuilds the course and pushes
-  `web/` to the `gh-pages` branch.
+- **Publishing**: GitHub Pages serves `main`, so committing `web/` (after
+  `python3 tools/build_course.py`) updates the live app.
+  `scripts/publish_web.sh` also publishes a cache-versioned copy to the
+  `gh-pages` branch, for serving the app at the site root if Pages is
+  switched to that branch; `/web/` keeps working either way.
 
 ## Repository layout
 
